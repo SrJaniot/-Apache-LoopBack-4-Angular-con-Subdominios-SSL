@@ -1,0 +1,46 @@
+# Archivos sensibles que NO van a Git
+
+# Configuración del servidor (credenciales)
+MISERVER_APACHE.md
+
+# Variables de entorno (credenciales de BD, API tokens)
+.env
+.env.local
+.env.*.local
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Builds y dist
+dist/
+build/
+*.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Certificados locales (si las generas localmente)
+*.pem
+*.crt
+*.key
+
+# PM2
+ecosystem.config.js (opcional, dependiendo si contiene rutas sensibles)
+
+# Backups
+*.bak
+*.backup
+
+# Base de datos
+*.db
+*.sqlite

@@ -1,0 +1,40 @@
+<VirtualHost *:80>
+  ServerName papasport.ejaniot.com
+  ServerAlias www.papasport.ejaniot.com
+
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</VirtualHost>
+
+<VirtualHost *:443>
+  ServerName papasport.ejaniot.com
+  ServerAlias www.papasport.ejaniot.com
+
+  SSLEngine on
+  SSLCertificateFile /etc/letsencrypt/live/papasport.ejaniot.com/fullchain.pem
+  SSLCertificateKeyFile /etc/letsencrypt/live/papasport.ejaniot.com/privkey.pem
+
+  DocumentRoot /var/www/papasport/dist
+
+  <Directory /var/www/papasport/dist>
+    Options FollowSymLinks
+    AllowOverride All
+    Require all granted
+  </Directory>
+
+  RewriteEngine On
+
+  # Sirve archivos y carpetas reales normalmente
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Para rutas Angular sin extensión, devolver index.html
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+  RewriteRule ^ index.html [L]
+
+  ErrorLog ${APACHE_LOG_DIR}/papasport-error.log
+  CustomLog ${APACHE_LOG_DIR}/papasport-access.log combined
+</VirtualHost>
+

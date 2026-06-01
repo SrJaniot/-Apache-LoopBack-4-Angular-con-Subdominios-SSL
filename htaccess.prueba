@@ -1,0 +1,15 @@
+RewriteEngine On
+RewriteBase /
+
+Options -MultiViews
+
+RewriteCond %{REQUEST_URI} \.(?:js|mjs|css|map|png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|eot|txt|json|xml|html?)$ [NC]
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+RewriteRule ^ index.html [L]
+
